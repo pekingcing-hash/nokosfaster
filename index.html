@@ -3,92 +3,110 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BlastHub Store - Toko Nokos Otomatis</title>
+<title>NokosFaster - Verifikasi Tanpa Ribet</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#020617;color:white;padding:16px;padding-bottom:100px}
-.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
-.logo{font-size:22px;font-weight:900} .logo span{color:#0ea5e9}
-.saldo{background:#0a1526;border:1px solid #1e293b;padding:10px 14px;border-radius:20px;font-size:13px}
-select,input{width:100%;padding:14px;margin:8px 0;border-radius:14px;background:#0a1526;color:white;border:1px solid #1e293b;font-size:16px;outline:none}
-label{font-size:13px;color:#94a3b8;margin-top:10px;display:block}
-.card{background:#0a1526;border:1px solid #1e293b;border-radius:18px;padding:16px;margin:14px 0}
-.badge{background:#0ea5e9;color:white;padding:4px 8px;border-radius:20px;font-size:11px;font-weight:bold}
-.badge2{background:#22c55e;color:white;padding:4px 8px;border-radius:20px;font-size:11px;font-weight:bold}
-.btn{width:100%;background:#0ea5e9;color:white;padding:15px;border:none;border-radius:14px;font-weight:800;font-size:16px;margin-top:10px}
-.btn-green{background:#22c55e}
-.small{font-size:12px;color:#94a3b8;line-height:1.6}
-.price{font-size:28px;font-weight:900;margin:8px 0}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:#020617;border-top:1px solid #1e293b;display:flex;justify-content:space-around;padding:14px 0;font-size:12px;text-align:center}
-.bottom div{color:#94a3b8} .bottom div.active{color:white;font-weight:bold}
+*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+body{background:#050a14;color:#fff;min-height:100vh;padding-bottom:90px}
+.top{padding:16px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:900;font-size:20px}.logo span{color:#00c6ff}
+.badge{background:#0a1a2e;border:1px solid #1e3a5f;padding:6px 10px;border-radius:20px;font-size:12px}
+.card{margin:12px;background:#0a1628;border:1px solid #1a2f4d;border-radius:16px;padding:16px}
+.small{font-size:12px;color:#8aa0b8}.saldo{font-size:32px;font-weight:900;margin:6px 0}
+.btn{border:none;padding:12px 16px;border-radius:12px;font-weight:700;cursor:pointer;width:100%;margin-top:10px}
+.btn-blue{background:#00a8ff;color:#fff}.btn-dark{background:#132a44;color:#fff;border:1px solid #23476e}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.mini{background:#0a1628;border:1px solid #1a2f4d;border-radius:12px;padding:12px;text-align:center}
+.mini b{font-size:20px}
+select,input{width:100%;background:#0a1628;border:1px solid #23476e;color:#fff;padding:12px;border-radius:10px;margin-top:8px;outline:none}
+label{font-size:12px;color:#8aa0b8;margin-top:14px;display:block}
+.price{background:#0a1628;border:1px solid #23476e;border-radius:12px;padding:12px;margin-top:10px;display:flex;justify-content:space-between;align-items:center}
+.price b{color:#00ff88}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#07101f;border-top:1px solid #1a2f4d;display:flex;justify-content:space-around;padding:12px 0}
+.nav button{background:none;border:none;color:#8aa0b8;font-size:11px;cursor:pointer}
+.nav button.active{color:#00a8ff}
+.hidden{display:none}
+.otp{font-size:28px;letter-spacing:4px;font-weight:900;color:#00ff88;text-align:center;margin:10px 0}
+.notif{background:#06281a;border:1px solid #00ff88;border-radius:12px;padding:12px;margin-top:10px;font-size:13px}
+.flex{display:flex;gap:8px}
+.flex button{flex:1}
 </style>
 </head>
 <body>
 
 <div class="top">
-<div class="logo">Blast<span>Hub</span> Store</div>
-<div class="saldo">💰 Saldo: Rp0</div>
+<div class="logo">Nokos<span>Faster</span> <div style="font-size:10px;color:#8aa0b8;font-weight:400">Verifikasi tanpa ribet • DEMO</div></div>
+<div class="badge">🔔 <span id="notifDot">•</span> DEMO MODE</div>
 </div>
 
-<p style="color:#94a3b8;font-size:14px">Beli nokos otomatis, OTP realtime, tanpa ribet.</p>
-
-<label>🌍 Negara</label>
-<select><option>🇮🇩 Indonesia</option><option>🇺🇸 Amerika</option><option>🇲🇾 Malaysia</option></select>
-
-<label>📱 Layanan</label>
-<select id="layanan" onchange="gantiHarga()">
-<option value="WA">WhatsApp</option>
-<option value="TELE">Telegram</option>
-<option value="TIKTOK">TikTok</option>
-</select>
-
+<!-- HOME -->
+<div id="page-home">
 <div class="card">
-<span class="badge">🔥 PALING LARIS</span> <span class="badge2">STOK 1.307</span>
-<h3 style="margin-top:10px">WhatsApp - 🇮🇩 Indonesia</h3>
-<p class="small">Success rate 85% • OTP 1-3 menit • Garansi resend</p>
-<div class="price" id="harga">Rp3.500</div>
-<button class="btn" onclick="beli()">BELI SEKARANG</button>
-<p class="small" style="margin-top:8px">Klik Beli -> Kebuka Bot Telegram -> Admin kirim nomor + OTP</p>
+<div class="small">RUANG MEMBER / NOKOSFASTER</div>
+<h2 style="margin:8px 0">Halo, pekingcing! Siap<br>verifikasi akun hari ini?</h2>
+<p class="small">Pusat nomor virtual multi-server terlengkap dan tercepat untuk semua aplikasi favoritmu.</p>
+<div style="margin-top:14px"><span class="small">SALDO AKTIF • Aman</span><div class="saldo" id="saldoText">Rp10.000</div><span class="small">Siap digunakan untuk semua layanan verifikasi</span></div>
+<div class="flex"><button class="btn btn-blue" onclick="showPage('deposit')">+ Top Up</button><button class="btn btn-dark" onclick="showPage('sms')">📱 SMS</button><button class="btn btn-dark" onclick="showPage('riwayat')">🕒 Riwayat</button></div>
+</div>
+<div class="grid">
+<div class="mini"><div class="small">ORDER HARI INI</div><b id="orderCount">0</b><div class="small">OTP berhasil total</div></div>
+<div class="mini"><div class="small">RADAR SERVER</div><b style="color:#00ff88">5/5</b><div class="small">● S1 ● S2 ● S3 ● S4 ● S5 online</div></div>
+</div>
+<div class="card"><b>Recent Orders</b> <span style="float:right;color:#00a8ff;font-size:12px" onclick="showPage('sms')">+ Order OTP</span><div id="recentList" style="margin-top:10px;font-size:13px;color:#8aa0b8">Belum ada pesanan. Yuk order pertama kamu!</div></div>
+<div class="card"><b>🟢 PESANAN AKTIF (<span id="activeCount">0</span>)</b><div id="activeList" style="margin-top:10px;font-size:13px;color:#8aa0b8">Belum ada pesanan aktif</div></div>
 </div>
 
-<div class="card">
-<h3>💰 Cara Deposit</h3>
-<p class="small">
-1. Klik tombol Buka Bot di bawah<br>
-2. Di bot, klik / Deposit Rp50.000<br>
-3. Transfer ke DANA / QRIS Admin<br>
-4. Kirim bukti ke admin<br>
-5. Admin kasih saldo, lu bisa langsung belanja
-</p>
-<button class="btn btn-green" onclick="bukaBot()">📩 BUKA BOT TELEGRAM</button>
+<!-- SMS -->
+<div id="page-sms" class="hidden">
+<div class="card"><h2>Katalog SMS</h2><p class="small">Pilih server sesuai kebutuhanmu.</p><div style="margin-top:12px;background:#0a1a2e;border:1px solid #f0a500;padding:10px;border-radius:10px;font-size:12px">⚠️ PENTING: Ketentuan Penggunaan Layanan - Baca sebelum order</div>
+<label>Pilih Server</label><div class="grid" id="serverList"></div>
+<label>Negara</label><select id="negara"><option>🇮🇩 Indonesia</option><option>🇺🇸 United States</option><option>🇲🇾 Malaysia</option><option>🇸🇬 Singapore</option></select>
+<label>Layanan</label><select id="layanan" onchange="updatePrice()"><option value="WhatsApp|3700">WhatsApp - Rp3.700</option><option value="WhatsApp2|1700" selected>WhatsApp2 - Rp1.700</option><option value="Telegram|2500">Telegram - Rp2.500</option><option value="TikTok|1800">TikTok/Douyin - Rp1.800</option><option value="Instagram|3000">Instagram+Threads - Rp3.000</option></select>
+<div id="priceList"></div>
+<div class="card" style="margin:12px 0"><b>Ringkasan pesanan</b><div style="font-size:13px;margin-top:8px;line-height:22px">Server: <span id="sumServer" style="float:right">Server 2</span><br>Layanan: <span id="sumLayanan" style="float:right">WhatsApp2</span><br>Produk: <span style="float:right">Jalur 3</span><br>Harga: <b id="sumHarga" style="float:right;color:#00ff88">Rp1.700</b><br>Saldo Anda: <b id="sumSaldo" style="float:right">Rp10.000</b></div><button class="btn btn-blue" onclick="buatPesanan()">🛒 Konfirmasi Pesanan</button><div style="background:#06281a;border:1px solid #00ff88;border-radius:10px;padding:10px;font-size:12px;margin-top:10px">✅ Jaminan Saldo Aman: Saldo otomatis kembali 100% jika SMS tidak masuk sampai batas waktu berakhir.</div></div>
+</div>
 </div>
 
-<div class="card">
-<h3>❓ Kenapa Beli Di Sini?</h3>
-<p class="small">✅ Nomor fresh, bukan nomor daur ulang<br>✅ OTP masuk 1-3 menit<br>✅ Kalo OTP gagal, saldo balik otomatis<br>✅ Admin fast respon</p>
+<!-- DEPOSIT -->
+<div id="page-deposit" class="hidden">
+<div class="card"><h2>Deposit saldo</h2><p class="small">GoPay manual menjadi metode utama sementara. Kirim bukti transfer, saldo masuk setelah dikonfirmasi admin (via Bot Telegram Demo).</p>
+<div style="margin-top:12px"><b>GoPay Manual</b><div style="font-size:12px;color:#8aa0b8">Transfer ke nomor dibawah, lalu kirim bukti.</div><div style="background:#0a1a2e;padding:12px;border-radius:10px;margin-top:8px;display:flex;justify-content:space-between">08968460880 <span>📋 Salin</span></div>
+<label>Nominal transfer (Rp)</label><input id="depNominal" type="number" value="25000" placeholder="Minimal Rp10.000">
+<div style="font-size:12px;color:#8aa0b8;margin-top:6px">Total transfer termasuk kode unik: <b id="depTotal" style="color:#fff">Rp25.537</b></div>
+<button class="btn btn-blue" onclick="buatDeposit()">Buat Deposit (Demo)</button></div>
+<div id="botSim" class="hidden"><div class="card" style="border-color:#00ff88"><b>🤖 BOT ADMIN TELEGRAM (SIMULASI)</b><p style="font-size:13px;margin:8px 0">Ada deposit baru!<br>User: pekingcing<br>Nominal: <b id="botNominal">Rp25.000</b><br>Metode: GoPay</p><div class="flex"><button class="btn btn-blue" onclick="accDeposit()">✅ ACC - Tambah Saldo</button><button class="btn btn-dark" onclick="tolakDeposit()">❌ Tolak</button></div></div></div>
+</div>
+<div class="card"><b>Riwayat Deposit</b><div id="depHistory" style="font-size:13px;color:#8aa0b8;margin-top:8px">Belum ada deposit.</div></div>
 </div>
 
-<div class="bottom">
-<div class="active">🏠<br>Home</div>
-<div>💬<br>SMS</div>
-<div onclick="bukaBot()">💳<br>Deposit</div>
-<div>🕒<br>Riwayat</div>
-<div>☰<br>Menu</div>
+<!-- RIWAYAT -->
+<div id="page-riwayat" class="hidden">
+<div class="card"><h2>Riwayat</h2><div id="riwayatList" style="font-size:13px;color:#8aa0b8;margin-top:10px">Belum ada riwayat order.</div></div>
+</div>
+
+<div class="nav">
+<button class="active" onclick="showPage('home')" id="nav-home">🏠<br>Home</button>
+<button onclick="showPage('sms')" id="nav-sms">📱<br>SMS</button>
+<button onclick="showPage('deposit')" id="nav-deposit">💰<br>Deposit</button>
+<button onclick="showPage('riwayat')" id="nav-riwayat">🕒<br>Riwayat</button>
 </div>
 
 <script>
-function gantiHarga(){
-  let l = document.getElementById('layanan').value;
-  let h = document.getElementById('harga');
-  if(l=='WA') h.innerText='Rp3.500';
-  if(l=='TELE') h.innerText='Rp1.500';
-  if(l=='TIKTOK') h.innerText='Rp2.000';
-}
-function bukaBot(){
-  window.open("https://t.me/hencuann_bot","_blank");
-}
-function beli(){ bukaBot(); }
+let saldo=10000, orders=0, active=[], riwayat=[], pendingDep=0;
+let serverPilih=2;
+const servers=[{n:1,t:'Paling Ekonomis',p:'TERLARIS'},{n:2,t:'Hemat & Kilat',p:'RESPON KILAT'},{n:3,t:'Akurasi Tinggi',p:'PREMIUM'},{n:4,t:'Termurah & Pilih Operator',p:'TERMURAH'},{n:5,t:'Layanan Global',p:'GLOBAL'}];
+function renderServers(){document.getElementById('serverList').innerHTML=servers.map(s=>`<div class="mini" onclick="pilihServer(${s.n})" style="${serverPilih===s.n?'border-color:#00a8ff;background:#0a2a4a':''}"><b>Server ${s.n}</b><div class="small">${s.t}</div><div style="font-size:10px;background:#f0a500;color:#000;padding:3px 6px;border-radius:10px;margin-top:6px;display:inline-block">${s.p}</div></div>`).join('')}
+function pilihServer(n){serverPilih=n;renderServers();document.getElementById('sumServer').innerText='Server '+n}
+function fmt(n){return 'Rp'+n.toLocaleString('id-ID')}
+function updatePrice(){let v=document.getElementById('layanan').value.split('|');document.getElementById('sumLayanan').innerText=v[0];document.getElementById('sumHarga').innerText=fmt(parseInt(v[1]));document.getElementById('priceList').innerHTML=`<div class="price"><span>${v[0]} - 🇮🇩 Indonesia<br><span class="small">Stok ${Math.floor(Math.random()*15000+3000)} • Termurah</span></span><b>${fmt(parseInt(v[1]))}</b></div>`}
+function showPage(p){['home','sms','deposit','riwayat'].forEach(x=>{document.getElementById('page-'+x).classList.add('hidden');document.getElementById('nav-'+x).classList.remove('active')});document.getElementById('page-'+p).classList.remove('hidden');document.getElementById('nav-'+p).classList.add('active')}
+function updateSaldo(){document.getElementById('saldoText').innerText=fmt(saldo);document.getElementById('sumSaldo').innerText=fmt(saldo)}
+function buatPesanan(){let v=document.getElementById('layanan').value.split('|');let harga=parseInt(v[1]);if(saldo<harga){alert('Saldo tidak cukup! Deposit dulu.');showPage('deposit');return}saldo-=harga;orders++;updateSaldo();let nomor='+62 812-'+Math.floor(1000+Math.random()*9000)+'-'+Math.floor(1000+Math.random()*9000);let id=Date.now();active.push({id,nomor,layanan:v[0],harga});document.getElementById('activeCount').innerText=active.length;document.getElementById('orderCount').innerText=orders;renderActive();riwayat.push(`${v[0]} - ${nomor} - ${fmt(harga)} - Berhasil`);document.getElementById('riwayatList').innerHTML=riwayat.map(r=>`<div style="padding:8px 0;border-bottom:1px solid #1a2f4d">${r}</div>`).join('');alert('Pesanan berhasil! Nomor: '+nomor+'\nTunggu OTP masuk...');setTimeout(()=>{let otp=Math.floor(100000+Math.random()*900000);let el=document.getElementById('otp-'+id);if(el){el.innerHTML=`<div class="otp">${otp}</div><div style="text-align:center;font-size:12px;color:#00ff88">✅ OTP MASUK! Salin kode di atas</div>`}},8000)}
+function renderActive(){document.getElementById('activeList').innerHTML=active.length?active.map(a=>`<div style="background:#0a1a2e;padding:12px;border-radius:10px;margin-top:8px"><b>${a.layanan} • ${a.nomor}</b><div class="small">Harga ${fmt(a.harga)} • Menunggu OTP...</div><div id="otp-${a.id}"><div style="text-align:center;color:#f0a500;margin:8px">⏳ Menunggu SMS...</div></div></div>`).join(''):'Belum ada pesanan aktif';document.getElementById('recentList').innerHTML=active.length?active.map(a=>`${a.layanan} - ${a.nomor} - Aktif`).join('<br>'):'Belum ada pesanan.'}
+document.getElementById('depNominal').addEventListener('input',e=>{document.getElementById('depTotal').innerText=fmt(parseInt(e.target.value||0)+537);document.getElementById('botNominal').innerText=fmt(parseInt(e.target.value||0))});
+function buatDeposit(){pendingDep=parseInt(document.getElementById('depNominal').value||25000);document.getElementById('botNominal').innerText=fmt(pendingDep);document.getElementById('botSim').classList.remove('hidden');alert('Deposit dibuat! Sekarang buka simulasi Bot Admin dibawah, klik ACC untuk nambah saldo.')}
+function accDeposit(){saldo+=pendingDep;updateSaldo();document.getElementById('depHistory').innerHTML=`<div style="color:#00ff88">✅ +${fmt(pendingDep)} - Berhasil (ACC Bot Admin)</div>`;document.getElementById('botSim').classList.add('hidden');alert('Bot Admin ACC! Saldo kamu nambah '+fmt(pendingDep))}
+function tolakDeposit(){document.getElementById('botSim').classList.add('hidden');alert('Deposit ditolak oleh Admin.')}
+renderServers();updatePrice();updateSaldo();
 </script>
-
 </body>
 </html>
