@@ -107,6 +107,7 @@ async function buatDeposit(){pendingDep=parseInt(document.getElementById('depNom
 function accDeposit(){saldo+=pendingDep;updateSaldo();document.getElementById('depHistory').innerHTML=`<div style="color:#00ff88">✅ +${fmt(pendingDep)} - Berhasil (ACC Bot Admin)</div>`;document.getElementById('botSim').classList.add('hidden');alert('Bot Admin ACC! Saldo kamu nambah '+fmt(pendingDep))}
 function tolakDeposit(){document.getElementById('botSim').classList.add('hidden');alert('Deposit ditolak oleh Admin.')}
 renderServers();updatePrice();updateSaldo();
+const _p=new URLSearchParams(location.search);if(_p.get('acc')){pendingDep=parseInt(_p.get('acc'));setTimeout(()=>{accDeposit();alert('✅ Deposit di-ACC! Saldo nambah '+fmt(pendingDep));},800);}
 </script>
 </body>
 </html>
